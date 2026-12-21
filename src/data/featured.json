@@ -1,0 +1,302 @@
+[
+  {
+    "id": 162,
+    "documentId": "onyxc098xax22o8da0o114pq",
+    "title": "Paris 1",
+    "defaultTitle": "custom photobook",
+    "description": "your journeys, perfectly told",
+    "series": "the travel series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": false,
+    "printboxTheme": "Paris_1",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-162.jpg",
+    "hoverThumbnail": "/images/featured/hover-162.jpg",
+    "images": [
+      "/images/featured/thumb-162.jpg",
+      "/images/featured/hover-162.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 798,
+    "documentId": "z8vtvpkiexlf0k852kkwh801",
+    "title": "Smoky Mountains",
+    "defaultTitle": "custom photobook",
+    "description": "your adventures, forever treasured",
+    "series": "national parks series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "Smoky_Mountains",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-798.jpg",
+    "hoverThumbnail": "/images/featured/hover-798.jpg",
+    "images": [
+      "/images/featured/thumb-798.jpg",
+      "/images/featured/hover-798.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 729,
+    "documentId": "he16w8usuihfokbqa67yn4dv",
+    "title": "New York",
+    "defaultTitle": "custom photobook",
+    "description": "your moments, stamped and saved",
+    "series": "stamped series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "Stamped_New_York",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-729.jpg",
+    "hoverThumbnail": "/images/featured/hover-729.jpg",
+    "images": [
+      "/images/featured/thumb-729.jpg",
+      "/images/featured/hover-729.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 397,
+    "documentId": "nezt9ie9ytd2nr3vizml3utc",
+    "title": "Paris - Classic",
+    "defaultTitle": "custom magazine",
+    "description": "your travels, front-page featured",
+    "series": "the travel edit",
+    "type": "custom-magazine",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": false,
+    "printboxTheme": "Paris_classic_2",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 83.78,
+      "baseDiscounted": 41.89,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 40
+    },
+    "thumbnail": "/images/featured/thumb-397.png",
+    "hoverThumbnail": "/images/featured/hover-397.jpg",
+    "images": [
+      "/images/featured/thumb-397.png",
+      "/images/featured/hover-397.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 582,
+    "documentId": "tqz6smdcxp7lfzndt786n6og",
+    "title": "Summer 2026",
+    "defaultTitle": "custom photobook",
+    "description": "your moments, forever kept",
+    "series": "moments series",
+    "type": "custom-photobook",
+    "collection": "moments",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "Summer_2026",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-582.jpg",
+    "hoverThumbnail": "/images/featured/hover-582.jpg",
+    "images": [
+      "/images/featured/thumb-582.jpg",
+      "/images/featured/hover-582.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 308,
+    "documentId": "okih8prya5ooz9c4u54b5kwx",
+    "title": "My Valentine",
+    "defaultTitle": "custom photobook",
+    "description": "your love story, held between pages",
+    "series": "romance series",
+    "type": "custom-photobook",
+    "collection": "romance",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "My_Valentine",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-308.jpg",
+    "hoverThumbnail": "/images/featured/hover-308.jpg",
+    "images": [
+      "/images/featured/thumb-308.jpg",
+      "/images/featured/hover-308.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 200,
+    "documentId": "iihn1fwdihfxl57vsycq0o1i",
+    "title": "Summer 2",
+    "defaultTitle": "custom photobook",
+    "description": "your summer moments, sun-kissed and saved",
+    "series": "postcard from summer series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": false,
+    "printboxTheme": "Summer_2",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-200.jpg",
+    "hoverThumbnail": "/images/featured/hover-200.jpg",
+    "images": [
+      "/images/featured/thumb-200.jpg",
+      "/images/featured/hover-200.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 569,
+    "documentId": "csecf3xztlxgc5xzlsizirk3",
+    "title": "Summer 2026",
+    "defaultTitle": "custom photobook",
+    "description": "your summer moments, sun-kissed and saved",
+    "series": "summer series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "Summer_2026_1",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-569.jpg",
+    "hoverThumbnail": "/images/featured/hover-569.jpg",
+    "images": [
+      "/images/featured/thumb-569.jpg",
+      "/images/featured/hover-569.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 114,
+    "documentId": "onsj0gowd00shlommzy959yd",
+    "title": "London 1",
+    "defaultTitle": "custom photobook",
+    "description": "your journeys, perfectly told",
+    "series": "the travel series",
+    "type": "custom-photobook",
+    "collection": "travel",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": false,
+    "printboxTheme": "London_1",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-114.jpg",
+    "hoverThumbnail": "/images/featured/hover-162.jpg",
+    "images": [
+      "/images/featured/thumb-114.jpg",
+      "/images/featured/hover-162.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  },
+  {
+    "id": 676,
+    "documentId": "dk78is205ckhifgjetzacx73",
+    "title": "Honeymoon 1",
+    "defaultTitle": "custom photobook",
+    "description": "the beginning of forever, saved with love",
+    "series": "honeymoon series",
+    "type": "custom-photobook",
+    "collection": "romance",
+    "rating": 99,
+    "numberLeft": null,
+    "isNew": true,
+    "printboxTheme": "Honeymoon_1",
+    "reviewsCount": 72,
+    "pricing": {
+      "base": 65.98,
+      "baseDiscounted": 32.99,
+      "discount": 50,
+      "currency": "USD",
+      "pages": 24
+    },
+    "thumbnail": "/images/featured/thumb-676.jpg",
+    "hoverThumbnail": "/images/featured/hover-676.jpg",
+    "images": [
+      "/images/featured/thumb-676.jpg",
+      "/images/featured/hover-676.jpg",
+      "/images/slide-1.jpg",
+      "/images/slide-2.jpg"
+    ]
+  }
+]
