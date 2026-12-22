@@ -117,6 +117,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/faq" className="link-hover">FAQ</Link></li>
               <li><Link to="/help/orders" className="link-hover">Shipping &amp; Orders</Link></li>
               <li><Link to="/help/refund-policy" className="link-hover">Returns &amp; Guarantee</Link></li>
+              <li><Link to="/admin/orders" className="link-hover">Orders Dashboard</Link></li>
               <li><Link to="/contact" className="link-hover">Contact Us</Link></li>
             </ul>
           </div>

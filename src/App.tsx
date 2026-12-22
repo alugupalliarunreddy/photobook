@@ -11,6 +11,7 @@ import { StudioPage } from './pages/StudioPage';
 import { CartPage } from './pages/CartPage';
 import { GiftCardPage } from './pages/GiftCardPage';
 import { AccountPage } from './pages/AccountPage';
+import { AdminOrdersPage } from './pages/AdminOrdersPage';
 import {
   AboutPage,
   AmbassadorPage,
@@ -72,6 +73,9 @@ const AppShell: React.FC = () => {
           <Route path="/gift-card" element={<GiftCardPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/profile/information" element={<AccountPage />} />
+          <Route path="/login" element={<AccountPage initialMode="signin" />} />
+          <Route path="/signup" element={<AccountPage initialMode="signup" />} />
+          <Route path="/admin/orders" element={<AdminOrdersPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/ambassador" element={<AmbassadorPage />} />

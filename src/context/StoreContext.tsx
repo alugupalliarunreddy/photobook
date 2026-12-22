@@ -1,14 +1,24 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, createContext, useContext } from 'react';
 import type { CartItem, CurrencyCode, OrderRecord, SavedProject, UserAccount } from '../types';
-import { PROMO_CODES } from '../data/content';
 import { PRICING_CONFIG } from '../config/pricing';
+
+interface StoredAccount {
+  name: string;
+  email: string;
+  phone?: string;
+  passwordHash: string;
+  memberSince: string;
+}
+
+interface AuthResult {
+  ok: boolean;
+  message?: string;
+}
 
 interface StoreContextValue {
   cart: CartItem[];
   cartCount: number;
   cartSubtotal: number;
-  promoCode: string;
-  promoDiscount: number;
   shippingCost: number;
   cartTotal: number;
   currency: CurrencyCode;
@@ -17,16 +27,16 @@ interface StoreContextValue {
   removeFromCart: (id: string) => void;
   updateQty: (id: string, qty: number) => void;
   toggleCartGiftBox: (id: string) => void;
-  applyPromo: (code: string) => { ok: boolean; message: string };
-  clearPromo: () => void;
   clearCart: () => void;
   savedProjects: SavedProject[];
   saveProject: (project: SavedProject) => boolean;
   deleteProject: (id: string) => void;
   orders: OrderRecord[];
   placeOrder: (shippingAddress: OrderRecord['shippingAddress']) => OrderRecord;
+  updateOrderStatus: (orderId: string, status: OrderRecord['status']) => void;
   user: UserAccount | null;
-  signIn: (name: string, email: string) => void;
+  signIn: (email: string, password: string) => AuthResult;
+  registerAccount: (name: string, email: string, password: string, phone?: string) => AuthResult;
   signOut: () => void;
   toast: string | null;
   showToast: (msg: string) => void;
@@ -49,12 +59,25 @@ const readLS = <T,>(key: string, fallback: T): T => {
   }
 };
 
+/**
+ * Lightweight client-side demo hash only (not a substitute for server-side bcrypt/Argon2).
+ * Avoids storing raw plaintext passwords directly inside localStorage demo objects.
+ */
+function demoHash(value: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < value.length; i++) {
+    h ^= value.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `demo_${(h >>> 0).toString(16)}`;
+}
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cart, setCart] = useState<CartItem[]>(() => readLS('pbc_cart', []));
-  const [promoCode, setPromoCode] = useState<string>(() => readLS('pbc_promo', ''));
   const [currency, setCurrencyState] = useState<CurrencyCode>(() => readLS('pbc_currency', 'INR'));
   const [savedProjects, setSavedProjects] = useState<SavedProject[]>(() => readLS('pbc_projects', []));
   const [orders, setOrders] = useState<OrderRecord[]>(() => readLS('pbc_orders', []));
+  const [accounts, setAccounts] = useState<StoredAccount[]>(() => readLS('pbc_accounts', []));
   const [user, setUser] = useState<UserAccount | null>(() => readLS('pbc_user', null));
   const [cookieChoice, setCookieChoiceState] = useState<'accepted' | 'declined' | null>(() =>
     readLS('pbc_cookie_consent', null)
@@ -74,19 +97,17 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try { localStorage.setItem('pbc_cart', JSON.stringify(cart)); } catch {}
   }, [cart]);
   useEffect(() => {
-    try { localStorage.setItem('pbc_promo', JSON.stringify(promoCode)); } catch {}
-  }, [promoCode]);
-  useEffect(() => {
     try { localStorage.setItem('pbc_currency', JSON.stringify(currency)); } catch {}
   }, [currency]);
   useEffect(() => {
-    try { localStorage.setItem('pbc_projects', JSON.stringify(savedProjects)); } catch {
-      // Storage quota errors are surfaced synchronously by saveProject().
-    }
+    try { localStorage.setItem('pbc_projects', JSON.stringify(savedProjects)); } catch {}
   }, [savedProjects]);
   useEffect(() => {
     try { localStorage.setItem('pbc_orders', JSON.stringify(orders)); } catch {}
   }, [orders]);
+  useEffect(() => {
+    try { localStorage.setItem('pbc_accounts', JSON.stringify(accounts)); } catch {}
+  }, [accounts]);
   useEffect(() => {
     try { localStorage.setItem('pbc_user', JSON.stringify(user)); } catch {}
   }, [user]);
@@ -104,16 +125,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = +cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0).toFixed(2);
-  const activePromo = promoCode ? PROMO_CODES[promoCode.toUpperCase()] : undefined;
-  const promoDiscount =
-    activePromo && activePromo.type === 'percent'
-      ? +((cartSubtotal * activePromo.value) / 100).toFixed(2)
-      : 0;
-
+  const cartSubtotal = cart.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const shippingCost = PRICING_CONFIG.shippingFeeInr;
-
-  const cartTotal = +Math.max(0, cartSubtotal - promoDiscount + shippingCost).toFixed(2);
+  const cartTotal = Math.max(0, cartSubtotal + shippingCost);
 
   const addToCart = (item: CartItem) => {
     setCart((prev) => {
@@ -152,18 +166,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     );
   };
 
-  const applyPromo = (code: string) => {
-    const clean = code.trim().toUpperCase();
-    const found = PROMO_CODES[clean];
-    if (!found) {
-      return { ok: false, message: 'invalid code — try WEDDING15, WELCOME15, PHOTO10, or FREESHIP' };
-    }
-    setPromoCode(clean);
-    showToast(`applied ${clean}: ${found.label}`);
-    return { ok: true, message: found.label };
-  };
-
-  const clearPromo = () => setPromoCode('');
   const clearCart = () => setCart([]);
 
   const saveProject = (project: SavedProject): boolean => {
@@ -201,23 +203,69 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       status: 'Confirmed',
       items: cart,
       subtotal: cartSubtotal,
-      discount: promoDiscount,
+      discount: 0,
       shipping: shippingCost,
       total: cartTotal,
       currency,
-      promoCode: promoCode || undefined,
       shippingAddress,
     };
     setOrders((prev) => [order, ...prev]);
     setCart([]);
-    setPromoCode('');
     showToast(`order ${order.id} confirmed!`);
     return order;
   };
 
-  const signIn = (name: string, email: string) => {
-    setUser({ name: name.trim() || 'Photobook Creator', email: email.trim(), memberSince: new Date().getFullYear().toString() });
-    showToast(`welcome back, ${name.trim().toLowerCase() || 'friend'}`);
+  const updateOrderStatus = (orderId: string, status: OrderRecord['status']) => {
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)));
+    showToast(`order ${orderId} updated to ${status}`);
+  };
+
+  const registerAccount = (name: string, email: string, password: string, phone?: string): AuthResult => {
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanName) return { ok: false, message: 'Please enter your full name.' };
+    if (!cleanEmail.includes('@') || !cleanEmail.includes('.')) {
+      return { ok: false, message: 'Please enter a valid email address.' };
+    }
+    if (password.length < 6) {
+      return { ok: false, message: 'Password must be at least 6 characters.' };
+    }
+    if (accounts.some((a) => a.email === cleanEmail)) {
+      return { ok: false, message: 'An account with this email already exists. Please sign in.' };
+    }
+
+    const memberSince = new Date().getFullYear().toString();
+    const newAccount: StoredAccount = {
+      name: cleanName,
+      email: cleanEmail,
+      phone: phone?.trim() || undefined,
+      passwordHash: demoHash(password),
+      memberSince,
+    };
+    setAccounts((prev) => [newAccount, ...prev]);
+    setUser({ name: cleanName, email: cleanEmail, phone: newAccount.phone, memberSince });
+    showToast(`account created — welcome, ${cleanName.toLowerCase()}!`);
+    return { ok: true };
+  };
+
+  const signIn = (email: string, password: string): AuthResult => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail.includes('@')) {
+      return { ok: false, message: 'Please enter a valid email address.' };
+    }
+    if (password.length < 6) {
+      return { ok: false, message: 'Please enter your password (at least 6 characters).' };
+    }
+    const found = accounts.find((a) => a.email === cleanEmail);
+    if (!found) {
+      return { ok: false, message: 'No account found with that email. Switch to Create Account first.' };
+    }
+    if (found.passwordHash !== demoHash(password)) {
+      return { ok: false, message: 'Incorrect password. Please try again.' };
+    }
+    setUser({ name: found.name, email: found.email, phone: found.phone, memberSince: found.memberSince });
+    showToast(`welcome back, ${found.name.toLowerCase()}!`);
+    return { ok: true };
   };
 
   const signOut = () => {
@@ -240,8 +288,6 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         cart,
         cartCount,
         cartSubtotal,
-        promoCode,
-        promoDiscount,
         shippingCost,
         cartTotal,
         currency,
@@ -250,16 +296,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         removeFromCart,
         updateQty,
         toggleCartGiftBox,
-        applyPromo,
-        clearPromo,
         clearCart,
         savedProjects,
         saveProject,
         deleteProject,
         orders,
         placeOrder,
+        updateOrderStatus,
         user,
         signIn,
+        registerAccount,
         signOut,
         toast,
         showToast,

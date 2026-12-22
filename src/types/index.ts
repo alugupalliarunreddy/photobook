@@ -258,5 +258,6 @@ export type CurrencyCode = 'INR' | 'USD' | 'GBP' | 'EUR' | 'AUD';
 export interface UserAccount {
   name: string;
   email: string;
+  phone?: string;
   memberSince: string;
 }

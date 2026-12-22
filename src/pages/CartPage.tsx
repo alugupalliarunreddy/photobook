@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Gift, Trash2, Plus, Minus, Tag, CheckCircle2, Lock, Truck } from 'lucide-react';
+import { Gift, Trash2, Plus, Minus, CheckCircle2, Lock, MessageCircle, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatPrice } from '../utils/catalog';
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/content';
 import { ActionButton } from '../components/ActionButton';
 import type { OrderRecord } from '../types';
 
@@ -10,22 +11,16 @@ export const CartPage: React.FC = () => {
   const {
     cart,
     cartSubtotal,
-    promoCode,
-    promoDiscount,
     shippingCost,
     cartTotal,
     currency,
     updateQty,
     removeFromCart,
     toggleCartGiftBox,
-    applyPromo,
-    clearPromo,
     placeOrder,
     user,
   } = useStore();
 
-  const [codeInput, setCodeInput] = useState('');
-  const [promoMsg, setPromoMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [step, setStep] = useState<'cart' | 'checkout' | 'done'>('cart');
   const [placedOrder, setPlacedOrder] = useState<OrderRecord | null>(null);
   const [address, setAddress] = useState({
@@ -43,13 +38,6 @@ export const CartPage: React.FC = () => {
     .toFixed(2);
   const freeShipRemaining = Math.max(0, 75 - physicalSubtotal);
 
-  const handlePromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = applyPromo(codeInput);
-    setPromoMsg({ ok: res.ok, text: res.message });
-    if (res.ok) setCodeInput('');
-  };
-
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
     const order = placeOrder(address);
@@ -58,6 +46,16 @@ export const CartPage: React.FC = () => {
   };
 
   if (step === 'done' && placedOrder) {
+    const waText = encodeURIComponent(
+      `New Photobook & Co. Order\n` +
+        `Order ID: ${placedOrder.id}\n` +
+        `Customer: ${placedOrder.shippingAddress.name} (${placedOrder.shippingAddress.email})\n` +
+        `Ship To: ${placedOrder.shippingAddress.address}, ${placedOrder.shippingAddress.city} ${placedOrder.shippingAddress.postalCode}, ${placedOrder.shippingAddress.country}\n` +
+        `Items:\n${placedOrder.items.map((i) => `- ${i.quantity}x ${i.title} (${i.subtitle})`).join('\n')}\n` +
+        `Total: ${formatPrice(placedOrder.total, placedOrder.currency)}`
+    );
+    const waOrderUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
     return (
       <div className="pix-container pix-section" style={{ maxWidth: 680 }}>
         <div
@@ -74,10 +72,9 @@ export const CartPage: React.FC = () => {
             thank you! order confirmed
           </h1>
           <p style={{ fontSize: 16, color: 'var(--slate)', marginBottom: 24 }}>
-            order <strong>{placedOrder.id}</strong> has been saved to your account history. we&apos;ll begin preparing your
-            keepsake right away.
+            order <strong>{placedOrder.id}</strong> has been saved to your account history. send the summary on WhatsApp below to notify our studio directly.
           </p>
-          <div style={{ background: '#fff', borderRadius: 16, padding: 20, textAlign: 'left', marginBottom: 28 }}>
+          <div style={{ background: '#fff', borderRadius: 16, padding: 20, textAlign: 'left', marginBottom: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 14.5 }}>
               <span style={{ color: 'var(--slate)' }}>ship to</span>
               <strong>{placedOrder.shippingAddress.name}, {placedOrder.shippingAddress.city}</strong>
@@ -87,12 +84,24 @@ export const CartPage: React.FC = () => {
               <strong>{placedOrder.items.reduce((s, i) => s + i.quantity, 0)}</strong>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 18, fontWeight: 700, paddingTop: 10, borderTop: '1px solid #f0f0f0' }}>
-              <span>total paid</span>
+              <span>total</span>
               <span>{formatPrice(placedOrder.total, placedOrder.currency)}</span>
             </div>
           </div>
+          <div style={{ marginBottom: 20 }}>
+            <a
+              href={waOrderUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="custom-button dark md"
+              style={{ width: '100%', background: '#2d5c3d', borderColor: '#2d5c3d' }}
+            >
+              <MessageCircle size={17} /> Send Order to Studio on WhatsApp ({WHATSAPP_DISPLAY})
+            </a>
+          </div>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <ActionButton to="/profile/information" variant="dark" size="sm">view my orders</ActionButton>
+            <ActionButton to="/admin/orders" variant="outlined" size="sm">orders dashboard</ActionButton>
             <ActionButton to="/collections/all" variant="outlined" size="sm">keep shopping</ActionButton>
           </div>
         </div>
@@ -355,52 +364,11 @@ export const CartPage: React.FC = () => {
             order summary
           </h2>
 
-          <form onSubmit={handlePromo} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-            <input
-              className="pix-input"
-              placeholder="promo code (e.g. WELCOME15)"
-              value={codeInput}
-              onChange={(e) => setCodeInput(e.target.value)}
-            />
-            <button
-              type="submit"
-              style={{
-                padding: '0 16px',
-                borderRadius: 12,
-                background: 'var(--dark)',
-                color: '#fff',
-                fontFamily: 'var(--second-font)',
-                fontSize: 14,
-              }}
-            >
-              apply
-            </button>
-          </form>
-          {promoMsg && (
-            <div style={{ fontSize: 12.5, color: promoMsg.ok ? 'var(--green)' : 'var(--red)', marginBottom: 12 }}>
-              {promoMsg.text}
-            </div>
-          )}
-          {promoCode && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#e9f3ec', color: 'var(--green)', padding: '7px 12px', borderRadius: 10, fontSize: 13, marginBottom: 14 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Tag size={14} /> {promoCode}
-              </span>
-              <button type="button" onClick={clearPromo} style={{ textDecoration: 'underline', fontSize: 12 }}>remove</button>
-            </div>
-          )}
-
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15, padding: '14px 0', borderTop: '1px solid #e6e6e6', borderBottom: '1px solid #e6e6e6' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: 'var(--slate)' }}>subtotal</span>
               <span>{formatPrice(cartSubtotal, currency)}</span>
             </div>
-            {promoDiscount > 0 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--green)' }}>
-                <span>discount</span>
-                <span>-{formatPrice(promoDiscount, currency)}</span>
-              </div>
-            )}
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: 'var(--slate)' }}>shipping</span>
               <span>{shippingCost === 0 ? 'not included' : formatPrice(shippingCost, currency)}</span>

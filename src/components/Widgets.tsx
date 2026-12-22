@@ -118,8 +118,8 @@ export const ChatWidget: React.FC = () => {
     if (low.includes('ship') || low.includes('deliver')) {
       return `we print locally in 2–4 business days. standard delivery is 4–7 business days and free over ${formatPrice(75, currency)}!`;
     }
-    if (low.includes('code') || low.includes('promo') || low.includes('discount')) {
-      return 'try WELCOME15 or WEDDING15 at checkout for 15% off, PHOTO10 for 10% off, or FREESHIP for free express shipping!';
+    if (low.includes('price') || low.includes('cost') || low.includes('page')) {
+      return 'photobooks start at ₹999 for 20 pages, plus ₹100 for every 2 extra pages up to 100 pages!';
     }
     if (low.includes('layflat') || low.includes('binding')) {
       return 'layflat binding opens a full 180° flat on ultra-thick 380gsm pages with zero center crease — perfect for travel panoramas.';
@@ -200,7 +200,7 @@ export const ChatWidget: React.FC = () => {
               </div>
             ))}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-              {['shipping times', 'promo codes', 'layflat binding', '30-day guarantee'].map((q) => (
+              {['shipping times', 'page pricing', 'layflat binding', '30-day guarantee'].map((q) => (
                 <button
                   key={q}
                   type="button"
@@ -404,7 +404,7 @@ export const EarlyAccessModal: React.FC = () => {
                 you&apos;re in!
               </h3>
               <p style={{ fontSize: 15, color: 'var(--slate)', marginBottom: 20 }}>
-                check your inbox for early access to new magazine covers plus code <strong>WELCOME15</strong> for 15% off.
+                check your inbox for early access to new cover editions and seasonal studio drops.
               </p>
               <ActionButton variant="dark" size="sm" onClick={() => { setDone(false); setEarlyAccessOpen(false); }}>
                 continue exploring

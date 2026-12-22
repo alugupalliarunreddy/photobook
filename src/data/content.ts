@@ -12,13 +12,6 @@ export const CURRENCY_CONFIG: Record<CurrencyCode, { symbol: string; rate: numbe
 export const FULL_CUSTOMIZATION_FEE_INR = 500;
 export const FULL_CUSTOMIZATION_FEE_USD = +(FULL_CUSTOMIZATION_FEE_INR / CURRENCY_CONFIG.INR.rate).toFixed(4);
 
-export const PROMO_CODES: Record<string, { type: 'percent' | 'shipping'; value: number; label: string }> = {
-  WEDDING15: { type: 'percent', value: 15, label: '15% off wedding & keepsake books' },
-  WELCOME15: { type: 'percent', value: 15, label: '15% off your first photobook' },
-  PHOTO10: { type: 'percent', value: 10, label: '10% off order subtotal' },
-  FREESHIP: { type: 'shipping', value: 100, label: 'free express shipping' },
-};
-
 export interface FontOption {
   id: CoverFontId;
   name: string;

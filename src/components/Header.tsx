@@ -6,7 +6,7 @@ import { useStore } from '../context/StoreContext';
 import { OCCASIONS } from '../data/content';
 
 export const Header: React.FC = () => {
-  const { cartCount } = useStore();
+  const { cartCount, user } = useStore();
   const location = useLocation();
   const [occOpen, setOccOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -186,13 +186,13 @@ export const Header: React.FC = () => {
         {/* Right utility */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link
-            to="/profile/information"
-            aria-label="Account"
+            to="/login"
+            aria-label={user ? 'Account' : 'Sign In'}
             className="desktop-nav"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, fontWeight: 500, color: 'var(--ink-soft)' }}
           >
             <User size={18} strokeWidth={1.8} />
-            Account
+            {user ? user.name.split(' ')[0] : 'Sign In'}
           </Link>
           <Link
             to="/cart"
